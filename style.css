@@ -42,10 +42,23 @@ body {
   letter-spacing: 0.04em;
 }
 
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 #round-label {
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 600;
+}
+
+#help-btn {
+  width: 36px;
+  padding: 0;
+  font-size: 1rem;
+  border-radius: 50%;
 }
 
 /* ---------- Map ---------- */
@@ -226,6 +239,16 @@ body {
   font-size: 0.85rem;
 }
 
+.btn.big {
+  min-height: 60px;
+  font-size: 1.2rem;
+  border-radius: 16px;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+}
+
 /* ---------- Pass-the-device screen ---------- */
 
 .overlay {
@@ -258,4 +281,109 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 20px;
+}
+
+/* ---------- Full screens (home, how to play) ---------- */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--ocean);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 24px;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+.home-logo {
+  width: min(85vw, 620px);
+  height: auto;
+}
+
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(80vw, 320px);
+}
+
+.home-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ---------- How to Play cards ---------- */
+
+.howto-top {
+  width: min(92vw, 520px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.howto-card {
+  width: min(92vw, 520px);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+}
+
+.howto-card h2 {
+  font-size: 1.5rem;
+  color: var(--select);
+  margin-bottom: 12px;
+}
+
+.mini-map {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.mini-count {
+  fill: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.mini-label {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.rule-lines {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.howto-nav {
+  width: min(92vw, 520px);
+  display: flex;
+  justify-content: space-between;
+}
+
+.howto-nav .btn {
+  min-width: 120px;
 }

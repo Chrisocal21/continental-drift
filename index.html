@@ -11,7 +11,10 @@
 <body>
   <header class="top-bar">
     <h1>Continental Drift</h1>
-    <span id="round-label"></span>
+    <div class="top-right">
+      <span id="round-label"></span>
+      <button id="help-btn" class="btn small" aria-label="How to play">?</button>
+    </div>
   </header>
 
   <main class="map-wrap">
@@ -20,6 +23,7 @@
 
   <footer id="info-panel" class="info-panel"></footer>
 
+  <!-- Pass-the-device screen -->
   <div id="handoff" class="overlay hidden">
     <div class="card">
       <img class="handoff-logo" src="assets/art/logo.png" alt="Continental Drift">
@@ -28,7 +32,31 @@
     </div>
   </div>
 
+  <!-- Home screen -->
+  <section id="home" class="screen">
+    <img class="home-logo" src="assets/art/logo.png" alt="Continental Drift">
+    <div class="home-buttons">
+      <button id="play-btn" class="btn primary big">Play</button>
+      <button id="howto-btn" class="btn big">How to Play</button>
+    </div>
+    <p class="home-note">Practice mode: pass one device between 4 players.<br>Online games with friends are coming next.</p>
+  </section>
+
+  <!-- How to Play screen -->
+  <section id="howto" class="screen hidden">
+    <div class="howto-top">
+      <span id="howto-count"></span>
+      <button id="howto-close" class="btn small">Close</button>
+    </div>
+    <div id="howto-card" class="howto-card"></div>
+    <div class="howto-nav">
+      <button id="howto-back" class="btn">Back</button>
+      <button id="howto-next" class="btn primary">Next</button>
+    </div>
+  </section>
+
   <script src="data.js"></script>
   <script src="game.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>
