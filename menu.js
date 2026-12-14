@@ -125,3 +125,109 @@ const RULE_CARDS = [
       { x: 170, y: 60, color: C.blue, n: 5, label: "Enemy" },
       { x: 255, y: 60, color: C.blue, n: 6, label: "Dug in" }
     ],
+    arrows: [[0, 2], [1, 2]]
+  }
+];
+
+let cardIndex = 0;
+let returnTo = "home";
+
+// ---------- Mini map drawing ----------
+
+function miniMap(card) {
+  const size = 52;
+  const parts = [];
+
+  parts.push(
+    '<defs><marker id="mini-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">' +
+      '<path d="M0,0 L10,5 L0,10 z" fill="#ffd166"/></marker></defs>'
+  );
+
+  card.arrows.forEach(([a, b], i) => {
+    const A = card.tiles[a];
+    const B = card.tiles[b];
+    const dx = B.x - A.x;
+    const dy = B.y - A.y;
+    const len = Math.hypot(dx, dy);
+    const pad = size / 2 + 4;
+    // Offset two-way arrows so they don't overlap
+    const off = card.arrows.length > 1 && card.arrows.some(([x, y]) => x === b && y === a) ? (i === 0 ? -8 : 8) : 0;
+    const ox = (-dy / len) * off;
+    const oy = (dx / len) * off;
+    parts.push(
+      `<line x1="${A.x + (dx / len) * pad + ox}" y1="${A.y + (dy / len) * pad + oy}" ` +
+        `x2="${B.x - (dx / len) * pad + ox}" y2="${B.y - (dy / len) * pad + oy}" ` +
+        'stroke="#ffd166" stroke-width="4" stroke-linecap="round" marker-end="url(#mini-arrow)"/>'
+    );
+  });
+
+  card.tiles.forEach((t) => {
+    const dash = t.color === C.gray ? "6 4" : "0";
+    const textColor = t.color === C.red ? "#3a2400" : "#ffffff";
+    parts.push(
+      `<circle cx="${t.x}" cy="${t.y}" r="${size / 2}" fill="${t.color}" stroke="#ffffff" stroke-width="3" stroke-dasharray="${dash}"/>`
+    );
+    parts.push(`<text x="${t.x}" y="${t.y + 2}" class="mini-count" style="fill: ${textColor}">${t.n}</text>`);
+    parts.push(`<text x="${t.x}" y="${t.y + size / 2 + 12}" class="mini-label">${t.label}</text>`);
+  });
+
+  return `<svg class="mini-map" viewBox="0 0 300 140">${parts.join("")}</svg>`;
+}
+
+// ---------- Screens ----------
+
+function renderCard() {
+  const card = RULE_CARDS[cardIndex];
+  const lines = card.lines.map((l) => `<li>${l}</li>`).join("");
+  cardBox.innerHTML = `
+    <h2>${card.title}</h2>
+    ${miniMap(card)}
+    <ul class="rule-lines">${lines}</ul>`;
+
+  cardCount.textContent = `${cardIndex + 1} of ${RULE_CARDS.length}`;
+  backBtn.disabled = cardIndex === 0;
+  nextBtn.textContent = cardIndex === RULE_CARDS.length - 1 ? "Done" : "Next";
+}
+
+function openHowTo(from) {
+  returnTo = from;
+  cardIndex = 0;
+  renderCard();
+  howtoScreen.classList.remove("hidden");
+}
+
+function closeHowTo() {
+  howtoScreen.classList.add("hidden");
+  if (returnTo === "home") homeScreen.classList.remove("hidden");
+}
+
+document.getElementById("play-btn").addEventListener("click", () => {
+  homeScreen.classList.add("hidden");
+});
+
+document.getElementById("howto-btn").addEventListener("click", () => {
+  homeScreen.classList.add("hidden");
+  openHowTo("home");
+});
+
+document.getElementById("help-btn").addEventListener("click", () => {
+  openHowTo("game");
+});
+
+document.getElementById("howto-close").addEventListener("click", closeHowTo);
+
+backBtn.addEventListener("click", () => {
+  if (cardIndex > 0) {
+    cardIndex--;
+    renderCard();
+  }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (cardIndex < RULE_CARDS.length - 1) {
+    cardIndex++;
+    renderCard();
+  } else {
+    closeHowTo();
+  }
+});
