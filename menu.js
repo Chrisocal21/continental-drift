@@ -7,10 +7,11 @@ const cardCount = document.getElementById("howto-count");
 const backBtn = document.getElementById("howto-back");
 const nextBtn = document.getElementById("howto-next");
 
+// Same look as the board: yours = gold, other players = dark, empty = see-through
 const C = {
-  red: "#d64545",
-  blue: "#3d7fd9",
-  gray: "#5b6b7d"
+  red: "#ffd166",
+  blue: "#13233a",
+  gray: "#3a4c63"
 };
 
 // Each card: a title, a few short lines, and a mini map demo
@@ -19,7 +20,7 @@ const RULE_CARDS = [
     title: "The goal",
     lines: [
       "Take over the world map.",
-      "Most regions after 12 rounds wins.",
+      "Most lands after 12 rounds wins.",
       "Or knock everyone else out first."
     ],
     tiles: [
@@ -32,13 +33,13 @@ const RULE_CARDS = [
   {
     title: "Your troops",
     lines: [
-      "Tiles in your color are yours.",
+      "Gold lands are yours.",
       "The big number is how many troops are there.",
-      "Gray tiles are neutral. Anyone can take them."
+      "See-through lands are empty. Anyone can take them."
     ],
     tiles: [
       { x: 60, y: 60, color: C.red, n: 4, label: "Yours" },
-      { x: 150, y: 60, color: C.gray, n: 2, label: "Neutral" },
+      { x: 150, y: 60, color: C.gray, n: 2, label: "Empty" },
       { x: 240, y: 60, color: C.blue, n: 4, label: "Enemy" }
     ],
     arrows: []
@@ -48,7 +49,7 @@ const RULE_CARDS = [
     lines: [
       "Each round starts with new troops to place.",
       "You always get at least 3.",
-      "Hold a whole continent for a bonus."
+      "Place them, or save some for a surprise later."
     ],
     tiles: [
       { x: 105, y: 60, color: C.red, n: 4, label: "Before" },
@@ -59,8 +60,8 @@ const RULE_CARDS = [
   {
     title: "Giving orders",
     lines: [
-      "Tap your tile, then tap a neighbor.",
-      "Into your own tile = Move.",
+      "Tap your land, then tap a neighbor.",
+      "Into your own gold land = Move.",
       "Into anyone else's = Attack.",
       "You always leave 1 troop behind."
     ],
@@ -98,10 +99,24 @@ const RULE_CARDS = [
     arrows: [[0, 1]]
   },
   {
+    title: "Special lands",
+    lines: [
+      "Mountain: defends +2.",
+      "Port: can attack any other port, across the ocean.",
+      "Capital (star): +1 troop every round for whoever holds it."
+    ],
+    tiles: [
+      { x: 60, y: 60, color: C.gray, n: 2, label: "Mountain" },
+      { x: 150, y: 60, color: C.blue, n: 4, label: "Port" },
+      { x: 240, y: 60, color: C.red, n: 5, label: "Capital" }
+    ],
+    arrows: []
+  },
+  {
     title: "Two tricks",
     lines: [
-      "Flank: attack one tile from 2+ of yours. +1 per extra tile.",
-      "Dig in: a tile that sends nothing out defends x1.5.",
+      "Flank: attack one land from 2+ of yours. +1 per extra land.",
+      "Dig in: a land that sends nothing out defends x1.5.",
       "Mixing these is how you outsmart friends."
     ],
     tiles: [
@@ -148,69 +163,5 @@ function miniMap(card) {
 
   card.tiles.forEach((t) => {
     parts.push(
-      `<rect x="${t.x - size / 2}" y="${t.y - size / 2}" width="${size}" height="${size}" rx="10" fill="${t.color}" stroke="#0b1420" stroke-width="3"/>` +
-        `<text x="${t.x}" y="${t.y + 2}" class="mini-count">${t.n}</text>` +
-        `<text x="${t.x}" y="${t.y + size / 2 + 12}" class="mini-label">${t.label}</text>`
-    );
-  });
-
-  return `<svg class="mini-map" viewBox="0 0 300 140">${parts.join("")}</svg>`;
-}
-
-// ---------- Screens ----------
-
-function renderCard() {
-  const card = RULE_CARDS[cardIndex];
-  const lines = card.lines.map((l) => `<li>${l}</li>`).join("");
-  cardBox.innerHTML = `
-    <h2>${card.title}</h2>
-    ${miniMap(card)}
-    <ul class="rule-lines">${lines}</ul>`;
-
-  cardCount.textContent = `${cardIndex + 1} of ${RULE_CARDS.length}`;
-  backBtn.disabled = cardIndex === 0;
-  nextBtn.textContent = cardIndex === RULE_CARDS.length - 1 ? "Done" : "Next";
-}
-
-function openHowTo(from) {
-  returnTo = from;
-  cardIndex = 0;
-  renderCard();
-  howtoScreen.classList.remove("hidden");
-}
-
-function closeHowTo() {
-  howtoScreen.classList.add("hidden");
-  if (returnTo === "home") homeScreen.classList.remove("hidden");
-}
-
-document.getElementById("play-btn").addEventListener("click", () => {
-  homeScreen.classList.add("hidden");
-});
-
-document.getElementById("howto-btn").addEventListener("click", () => {
-  homeScreen.classList.add("hidden");
-  openHowTo("home");
-});
-
-document.getElementById("help-btn").addEventListener("click", () => {
-  openHowTo("game");
-});
-
-document.getElementById("howto-close").addEventListener("click", closeHowTo);
-
-backBtn.addEventListener("click", () => {
-  if (cardIndex > 0) {
-    cardIndex--;
-    renderCard();
-  }
-});
-
-nextBtn.addEventListener("click", () => {
-  if (cardIndex < RULE_CARDS.length - 1) {
-    cardIndex++;
-    renderCard();
-  } else {
-    closeHowTo();
-  }
-});
+      `<circle cx="${t.x}" cy="${t.y}" r="${size / 2}" fill="${t.color}" stroke="#ffffff" stroke-width="3"${t.color === C.gray ? ' stroke-dasharray="6 4"' : ""}/>` +
+        `<text x="${t.x}" y="${t.y + 2}" class="mini-count" style=

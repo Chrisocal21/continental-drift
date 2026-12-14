@@ -6,19 +6,24 @@
   <title>Continental Drift</title>
   <link rel="icon" type="image/png" href="assets/art/icon-192.png">
   <link rel="apple-touch-icon" href="assets/art/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top-bar">
-    <h1>Continental Drift</h1>
+    <span id="you-chip" class="you-chip"></span>
     <div class="top-right">
       <span id="round-label"></span>
       <button id="help-btn" class="btn small" aria-label="How to play">?</button>
     </div>
   </header>
 
+  <div id="scoreboard" class="scoreboard"></div>
+
   <main class="map-wrap">
-    <svg id="map" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-label="World map"></svg>
+    <svg id="map" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid meet" aria-label="World map"></svg>
   </main>
 
   <footer id="info-panel" class="info-panel"></footer>
